@@ -1573,10 +1573,11 @@
             <script>
             // ===== SUBSCRIBER TEAMS LIST =====
             // Edit this list to add/remove teams (must match Google Sheet "School" column)
+            // Names must match Google Sheet "School" column EXACTLY
             const SUBSCRIBER_TEAMS = [
                 'Alexandria',
-                'Apple Valley Burnsville Eagles',
-                'Armstrong',
+                'Apple Valley/Burnsville',
+                'Robbinsdale Armstrong/Cooper',
                 'Bagley/Fosston',
                 'Blaine',
                 'Brainerd',
@@ -1590,7 +1591,7 @@
                 'Gentry Academy',
                 'Hastings',
                 'Hermantown',
-                'Holy Angels',
+                'Academy of Holy Angels',
                 'Little Falls',
                 'Mahtomedi',
                 'Mankato East',
@@ -1603,7 +1604,7 @@
                 'Red Wing',
                 'Rosemount',
                 'Sartell',
-                'Southwest Christian',
+                'Southwest Christian/Richfield',
                 'Stillwater',
                 'Thief River Falls',
                 'Waseca'
@@ -1654,14 +1655,19 @@
                 return `rgba(${r}, ${g}, ${b}, ${alpha})`;
             }
 
-            // Find team in database (fuzzy match)
+            // Find team in database (exact match first, then normalized)
             function findTeam(teams, name) {
+                // Try exact match first (case-insensitive)
+                const exactMatch = teams.find(t =>
+                    (t.School || '').toLowerCase() === name.toLowerCase()
+                );
+                if (exactMatch) return exactMatch;
+
+                // Fall back to normalized matching
                 const normalizedName = name.toLowerCase().replace(/[^a-z0-9]/g, '');
                 return teams.find(t => {
                     const normalizedSchool = (t.School || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-                    return normalizedSchool === normalizedName ||
-                           normalizedSchool.includes(normalizedName) ||
-                           normalizedName.includes(normalizedSchool);
+                    return normalizedSchool === normalizedName;
                 });
             }
 
@@ -1738,12 +1744,13 @@
                         if (team) {
                             // Use short display name
                             let displayName = name;
-                            if (name === 'Apple Valley Burnsville Eagles') displayName = 'Apple Valley/Burnsville';
+                            if (name === 'Apple Valley/Burnsville') displayName = 'Apple Valley/Burnsville';
+                            if (name === 'Robbinsdale Armstrong/Cooper') displayName = 'Armstrong';
                             if (name === 'Breckenridge/Wahpeton') displayName = 'Breck/Wahpeton';
                             if (name === 'Cretin-Derham Hall') displayName = 'CDH';
                             if (name === 'East Grand Forks') displayName = 'EGF';
-                            if (name === 'Southwest Christian') displayName = 'SW Christian';
-                            if (name === 'Robbinsdale Armstrong/Cooper') displayName = 'Armstrong';
+                            if (name === 'Academy of Holy Angels') displayName = 'Holy Angels';
+                            if (name === 'Southwest Christian/Richfield') displayName = 'SW Christian';
 
                             const card = createTeamCard(team, displayName);
                             grid.appendChild(card);
