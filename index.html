@@ -1675,7 +1675,7 @@
             function createTeamCard(team, displayName) {
                 const primary = team['Primary Color'] || '#333333';
                 const secondary = team['Secondary Color'] || '#666666';
-                const logo = team['Logo URL'] || '';
+                const logo = team['School'] === 'Minneapolis' ? 'https://cdn4.sportngin.com/attachments/team/78e4-151654134/1minneapolis-hockey_large_square.png' : (team['Logo URL'] || '');
 
                 const primaryDark = isDark(primary);
                 const secondaryDark = isDark(secondary);
